@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #080808;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface2: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e8e8e8;
+  --muted: rgba(232, 232, 232, 0.45);
+  --scam: #e05555;
+  --scam-dim: rgba(224, 85, 85, 0.14);
+  --safe: #4caf7d;
+  --safe-dim: rgba(76, 175, 125, 0.14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* { box-sizing: border-box; margin: 0; padding: 0; }
+button, textarea, input { touch-action: manipulation; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::selection { background: rgba(224, 85, 85, 0.28); }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes bar-fill { from { width: 0; } }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.fade-up { animation: fade-up 0.45s ease both; }
+
+@media (max-width: 599px) {
+  .page-container { padding: 40px 16px 0 !important; }
+  .stats-bar { grid-template-columns: 1fr 1fr !important; }
+  .stats-item-0 { border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; }
+  .stats-item-1 { border-right: none !important; border-bottom: 1px solid var(--border) !important; }
+  .stats-item-2 { border-right: 1px solid var(--border) !important; }
+  .stats-item-3 { border-right: none !important; }
+  .ensemble-panel { padding: 20px 18px !important; }
+  .hide-mobile { display: none !important; }
+  .chart-label-full { display: none !important; }
+  .chart-label { width: 44px !important; }
+  .chart-x-axis { padding-left: 56px !important; }
 }
