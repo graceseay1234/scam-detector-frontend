@@ -419,7 +419,12 @@ export default function Home() {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("text")
-    if (p) setText(p)
+    if (p) {
+      setText(p)
+      if (textareaRef.current) textareaRef.current.value = p
+      // Clear the URL so a fresh reload starts empty
+      window.history.replaceState(null, "", window.location.pathname)
+    }
     try {
       const saved = localStorage.getItem("scam_history")
       if (saved) {
